@@ -1,0 +1,233 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pitch-950: #050c08;
+  --color-pitch-900: #08130d;
+  --color-pitch-800: #0e1f15;
+  --color-pitch-700: #15301f;
+  --color-pitch-600: #1d4129;
+  --color-gold-200: #f6e7b4;
+  --color-gold-300: #eed58a;
+  --color-gold-400: #e0bd5c;
+  --color-gold-500: #c9a24b;
+  --color-gold-600: #a67f2c;
+  --color-ivory: #f6f0e1;
+  --color-mist: #aebdb2;
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-sport: var(--font-oswald), "Oswald", "Arial Narrow", sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-marquee: marquee 50s linear infinite;
+  --animate-shimmer: shimmer 5s linear infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 200% 50%;
+  }
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background-color: var(--color-pitch-950);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  background-image:
+    radial-gradient(1200px 600px at 50% -10%, rgba(201, 162, 75, 0.14), transparent 60%),
+    radial-gradient(900px 500px at 100% 30%, rgba(29, 65, 41, 0.45), transparent 60%),
+    radial-gradient(900px 500px at 0% 70%, rgba(29, 65, 41, 0.35), transparent 60%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.012) 0 90px, rgba(0, 0, 0, 0) 90px 180px);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-gold-500);
+  color: #0b0b0b;
+}
+
+/* --- Éléments signature --- */
+.font-display {
+  font-family: var(--font-display);
+}
+.font-sport {
+  font-family: var(--font-sport);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.gold-text {
+  background-image: linear-gradient(100deg, #b98c2f 0%, #f6e7b4 30%, #c9a24b 55%, #f6e7b4 80%, #b98c2f 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.gold-text-animated {
+  animation: var(--animate-shimmer);
+}
+
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold-500), transparent);
+}
+
+.card-lux {
+  position: relative;
+  border: 1px solid rgba(201, 162, 75, 0.18);
+  background: linear-gradient(160deg, rgba(21, 48, 31, 0.55), rgba(8, 19, 13, 0.85));
+  border-radius: 1.1rem;
+  box-shadow: 0 20px 50px -25px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(6px);
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.card-lux:hover {
+  border-color: rgba(224, 189, 92, 0.55);
+  box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(224, 189, 92, 0.15), 0 0 40px -10px rgba(201, 162, 75, 0.25);
+}
+.card-static:hover {
+  transform: none;
+}
+
+.logo-plate {
+  background: radial-gradient(circle at 30% 25%, #ffffff, #efe8d6 75%);
+  border: 2px solid rgba(201, 162, 75, 0.55);
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.7), inset 0 0 0 3px rgba(255, 255, 255, 0.6);
+}
+
+.pitch-lines {
+  background-image:
+    linear-gradient(rgba(246, 240, 225, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(246, 240, 225, 0.04) 1px, transparent 1px);
+  background-size: 100% 64px, 120px 100%;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 162, 75, 0.3);
+  padding: 0.28rem 0.8rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: var(--font-sport);
+  color: var(--color-gold-300);
+  background: rgba(201, 162, 75, 0.07);
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.8rem 1.6rem;
+  font-family: var(--font-sport);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  color: #1b1405;
+  background-image: linear-gradient(135deg, #f6e7b4, #c9a24b 55%, #a67f2c);
+  box-shadow: 0 10px 30px -10px rgba(201, 162, 75, 0.6);
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+.btn-gold:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.8rem 1.6rem;
+  font-family: var(--font-sport);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  color: var(--color-gold-300);
+  border: 1px solid rgba(201, 162, 75, 0.45);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.btn-ghost:hover {
+  background: rgba(201, 162, 75, 0.12);
+  color: var(--color-gold-200);
+}
+
+.input-lux {
+  width: 100%;
+  border-radius: 0.8rem;
+  border: 1px solid rgba(201, 162, 75, 0.25);
+  background: rgba(5, 12, 8, 0.7);
+  padding: 0.7rem 0.95rem;
+  color: var(--color-ivory);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.input-lux:focus {
+  border-color: var(--color-gold-400);
+  box-shadow: 0 0 0 3px rgba(224, 189, 92, 0.18);
+}
+.input-lux::placeholder {
+  color: rgba(174, 189, 178, 0.6);
+}
+
+.scroll-hide::-webkit-scrollbar {
+  display: none;
+}
+
+table.table-lux {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+table.table-lux th {
+  font-family: var(--font-sport);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  color: var(--color-gold-400);
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid rgba(201, 162, 75, 0.35);
+}
+table.table-lux td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+table.table-lux tr:hover td {
+  background: rgba(201, 162, 75, 0.05);
+}
